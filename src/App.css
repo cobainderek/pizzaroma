@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Garantir que o VLibras apareça acima de tudo, incluindo header */
+div[vw],
+div[vw-access-button],
+div[vw-plugin-wrapper],
+.vw-plugin-top-wrapper,
+[vw-access-button] {
+  z-index: 99999 !important;
+  position: fixed !important;
+}
+
