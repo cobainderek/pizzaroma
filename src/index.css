@@ -20,13 +20,96 @@ code {
 }
 
 /* Garantir que o VLibras apareça acima de tudo */
-div[vw],
-div[vw-access-button],
-div[vw-plugin-wrapper],
-.vw-plugin-top-wrapper {
-  z-index: 9999 !important;
-}
-
 div[vw] {
   position: fixed !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+  overflow: visible !important;
+}
+
+div[vw-access-button] {
+  position: fixed !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+}
+
+/* O painel wrapper deve ser relativo ao div[vw] */
+div[vw-plugin-wrapper] {
+  position: absolute !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+  overflow: visible !important;
+  max-width: calc(100vw - 20px) !important;
+  max-height: calc(100vh - 20px) !important;
+}
+
+.vw-plugin-top-wrapper {
+  position: relative !important;
+  overflow: visible !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Garantir que elementos internos do VLibras não sejam cortados, mas mantenham posicionamento correto */
+div[vw-plugin-wrapper] > * {
+  overflow: visible !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  position: relative !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Garantir que todos os elementos filhos do VLibras sejam visíveis */
+div[vw] *,
+div[vw-access-button] *,
+div[vw-plugin-wrapper] * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Garantir que iframes e elementos de mídia do VLibras sejam visíveis */
+div[vw] iframe,
+div[vw] canvas,
+div[vw] video,
+div[vw] img,
+div[vw] svg,
+div[vw-plugin-wrapper] iframe,
+div[vw-plugin-wrapper] canvas,
+div[vw-plugin-wrapper] video,
+div[vw-plugin-wrapper] img,
+div[vw-plugin-wrapper] svg {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+/* Garantir que body e html não cortem o VLibras */
+body,
+html {
+  overflow-x: visible !important;
+}
+
+/* Quando o VLibras está aberto, garantir que não haja cortes */
+body:has(div[vw].enabled),
+html:has(div[vw].enabled),
+body:has(div[vw-plugin-wrapper]),
+html:has(div[vw-plugin-wrapper]) {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+/* Garantir que containers não cortem */
+#root,
+.App {
+  overflow-x: visible !important;
+}
+
+body:has(div[vw].enabled) #root,
+body:has(div[vw].enabled) .App {
+  overflow: visible !important;
 }

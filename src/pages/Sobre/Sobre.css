@@ -1,0 +1,205 @@
+.sobre-page {
+  min-height: calc(100vh - 200px);
+  background-color: #f5f5f5;
+  padding: 3rem 0;
+}
+
+.sobre-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sobre-title {
+  font-size: 2.5rem;
+  color: #ff3838;
+  text-align: center;
+  margin-bottom: 3rem;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.sobre-content {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.sobre-text {
+  line-height: 1.8;
+}
+
+.sobre-text p {
+  font-size: 1.05rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.sobre-text p:last-child {
+  margin-bottom: 0;
+}
+
+.sobre-text strong {
+  color: #ff3838;
+  font-weight: 700;
+}
+
+.sobre-history,
+.sobre-mission,
+.sobre-values,
+.sobre-contact {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.sobre-history h2,
+.sobre-mission h2,
+.sobre-values h2,
+.sobre-contact h2 {
+  font-size: 1.8rem;
+  color: #ff3838;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.sobre-history p {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.sobre-history p:last-child {
+  margin-bottom: 0;
+}
+
+.sobre-history strong {
+  color: #ff3838;
+  font-weight: 700;
+}
+
+.sobre-mission p {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.sobre-mission ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+}
+
+.sobre-mission li {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.8;
+  margin-bottom: 0.8rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.sobre-mission li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #ff3838;
+  font-weight: bold;
+}
+
+.sobre-values ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sobre-values li {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.sobre-values li::before {
+  content: '🍕';
+  position: absolute;
+  left: 0;
+}
+
+.sobre-values li strong {
+  color: #ff3838;
+}
+
+.sobre-contact p {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.sobre-contact-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #ff3838 0%, #ff6b6b 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.contact-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff3838 100%);
+}
+
+.contact-icon {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .sobre-page {
+    padding: 2rem 0;
+  }
+
+  .sobre-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .sobre-content,
+  .sobre-history,
+  .sobre-mission,
+  .sobre-values,
+  .sobre-contact {
+    padding: 1.5rem;
+  }
+
+  .sobre-contact-links {
+    flex-direction: column;
+  }
+
+  .contact-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

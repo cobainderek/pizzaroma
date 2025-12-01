@@ -1,0 +1,714 @@
+.cardapio-page {
+  min-height: calc(100vh - 200px);
+  background: linear-gradient(135deg, #fceef0 0%, #f5f5f5 100%);
+  padding: 3rem 2rem 4rem;
+}
+
+.cardapio-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cardapio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.cardapio-header h1 {
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #ff3838;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 0 0 0.5rem;
+}
+
+.cardapio-header p {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+.cardapio-resumo-header {
+  text-align: right;
+  font-size: 0.95rem;
+  color: #444;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cardapio-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.cardapio-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.filtros-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.filtro-chip {
+  border-radius: 999px;
+  border: 2px solid #ffb347;
+  background: #fff7e6;
+  padding: 0.45rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #aa5a00;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtro-chip:hover {
+  background: #ffb347;
+  color: white;
+}
+
+.filtro-chip.ativo {
+  background: linear-gradient(135deg, #ffb347 0%, #ff9500 100%);
+  color: white;
+}
+
+.cardapio-section {
+  background: white;
+  border-radius: 16px;
+  padding: 1.8rem 1.6rem 2rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+}
+
+.cardapio-section + .cardapio-section {
+  margin-top: 0.5rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ff3838;
+}
+
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.produto-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.2rem 1.1rem 1.3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.produto-imagem-container {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.produto-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.produto-card:hover .produto-imagem {
+  transform: scale(1.05);
+}
+
+.produto-tag {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  background: linear-gradient(135deg, #ffd93d 0%, #ffa502 100%);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.produto-card h3,
+.produto-card h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #333;
+}
+
+.produto-descricao {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+  min-height: 38px;
+}
+
+.produto-preco {
+  font-weight: 900;
+  color: #ff3838;
+  font-size: 1.2rem;
+}
+
+.produto-botao {
+  margin-top: 0.2rem;
+  align-self: flex-start;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff3838 0%, #ff6b6b 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 56, 56, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.produto-botao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(255, 56, 56, 0.4);
+}
+
+.produto-botao:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(255, 56, 56, 0.3);
+}
+
+.bebidas-grupo {
+  margin-top: 1.2rem;
+}
+
+.bebidas-subtitulo {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #333;
+}
+
+.cardapio-carrinho {
+  background: white;
+  border-radius: 20px;
+  padding: 1.6rem 1.5rem 1.8rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 80vh;
+  position: sticky;
+  top: 5.5rem;
+}
+
+.cardapio-carrinho h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.carrinho-vazio {
+  font-size: 0.95rem;
+  color: #777;
+}
+
+.carrinho-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.carrinho-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed #eee;
+}
+
+.carrinho-nome {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.carrinho-tipo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ff6b6b;
+}
+
+.carrinho-preco-unit {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.carrinho-extra {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.carrinho-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.carrinho-controles button {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: #ffe0e0;
+  color: #c0392b;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.carrinho-controles span {
+  min-width: 18px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.carrinho-remover {
+  background: transparent !important;
+  color: #999 !important;
+  box-shadow: none !important;
+}
+
+.carrinho-cupom {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 0.8rem;
+}
+
+.carrinho-cupom label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.cupom-input-linha {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cupom-input-linha input {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.cupom-input-linha button {
+  border-radius: 999px;
+  border: none;
+  background: #ff3838;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.cupom-aplicado {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #2d8a34;
+}
+
+.carrinho-resumo {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.linha-resumo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+.linha-resumo.total {
+  font-weight: 900;
+  font-size: 1rem;
+  margin-top: 0.4rem;
+}
+
+.carrinho-acoes {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn-limpar,
+.btn-finalizar {
+  border-radius: 999px;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-limpar {
+  background: #ffe0e0;
+  color: #c0392b;
+}
+
+.btn-finalizar {
+  background: #2ecc71;
+  color: white;
+}
+
+.btn-finalizar:disabled {
+  background: #c8e6c9;
+  cursor: not-allowed;
+}
+
+.pizza-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.pizza-modal {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.2rem 1.3rem 1rem;
+  max-width: 480px;
+  width: 90%;
+  max-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.pizza-modal-header h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #ff3838;
+}
+
+.pizza-modal-header {
+  flex-shrink: 0;
+}
+
+.pizza-modal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+  margin-right: -0.3rem;
+}
+
+.pizza-modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pizza-modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.pizza-modal-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.pizza-modal-content::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.pizza-modal-imagem-container {
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin: 0.6rem 0;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pizza-modal-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pizza-modal-nome {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.pizza-modal-descricao {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.pizza-modal-section {
+  margin-top: 0.8rem;
+}
+
+.pizza-modal-section:first-of-type {
+  margin-top: 0.4rem;
+}
+
+.pizza-modal-section h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.pizza-quantidade-controle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid #eee;
+  padding: 0.2rem 0.4rem;
+  background: #fafafa;
+}
+
+.pizza-quantidade-controle button {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  background: #ffe0e0;
+  color: #c0392b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pizza-quantidade-controle span {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.pizza-tipo-opcoes {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.pizza-tipo-chip {
+  flex: 1;
+  border-radius: 10px;
+  border: 2px solid #ff3838;
+  background: white;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #ff3838;
+  transition: all 0.2s ease;
+}
+
+.pizza-tipo-chip:hover {
+  background: #fff0f0;
+}
+
+.pizza-tipo-chip.ativo {
+  background: linear-gradient(135deg, #ff3838 0%, #ff6b6b 100%);
+  color: white;
+  border-color: #ff3838;
+}
+
+.pizza-segundo-sabor {
+  margin-top: 0.6rem;
+  padding: 0.7rem;
+  background: #f9f9f9;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.pizza-segundo-sabor label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.pizza-segundo-sabor select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: white;
+  cursor: pointer;
+}
+
+.pizza-segundo-sabor-info {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #555;
+  text-align: center;
+}
+
+.pizza-segundo-sabor-info strong {
+  color: #ff3838;
+}
+
+.pizza-complementos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pizza-complemento-chip {
+  border-radius: 999px;
+  border: 1px solid #ffd93d;
+  background: #fffdf2;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #aa5a00;
+}
+
+.pizza-complemento-chip.ativo {
+  background: linear-gradient(135deg, #ffd93d 0%, #ffa502 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.pizza-modal textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  min-height: 50px;
+}
+
+.pizza-modal-acoes {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.btn-cancelar,
+.btn-confirmar {
+  border-radius: 999px;
+  border: none;
+  padding: 0.6rem 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cancelar {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.btn-confirmar {
+  background: linear-gradient(135deg, #ff3838 0%, #ff6b6b 100%);
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .cardapio-layout {
+    grid-template-columns: 1.6fr 1.2fr;
+  }
+
+  .grid-produtos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cardapio-page {
+    padding: 2rem 1.2rem 3rem;
+  }
+
+  .cardapio-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .cardapio-resumo-header {
+    text-align: left;
+  }
+
+  .cardapio-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cardapio-carrinho {
+    position: static;
+    max-height: none;
+  }
+
+  .grid-produtos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .grid-produtos {
+    grid-template-columns: 1fr;
+  }
+}

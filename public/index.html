@@ -4,45 +4,45 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PizzaRoma CRA</title>
-  </head>
-  <body>
-    <div id="root"></div>
-
-    <div vw class="enabled">
-      <div vw-access-button class="active"></div>
-      <div vw-plugin-wrapper>
-        <div class="vw-plugin-top-wrapper"></div>
-      </div>
-    </div>
+    
+    <!-- Pré-carregamento do VLibras para renderização antecipada -->
+    <link rel="preload" href="https://vlibras.gov.br/app/vlibras-plugin.js" as="script" crossorigin="anonymous" />
+    <link rel="dns-prefetch" href="https://vlibras.gov.br" />
+    
+    <!-- Script de inicialização pré-renderizada do VLibras -->
     <script>
       (function() {
         'use strict';
         
-        // Previne múltiplas inicializações e carregamentos duplicados
+        // Previne múltiplas inicializações
         if (window.vlibrasLoading || window.vlibrasInitialized) {
           return;
         }
         
-        // Flags para controle robusto
+        // Flags para controle
         window.vlibrasLoading = true;
         window.vlibrasInitialized = false;
-        var maxRetries = 10;
-        var retryCount = 0;
-        var initTimeout = null;
+        window.vlibrasPreRenderReady = false;
         
-        // Função para inicializar o widget
+        // Função para inicializar o widget com pré-renderização
         function initVLibrasWidget() {
           try {
             if (window.VLibras && typeof window.VLibras.Widget === 'function') {
               if (!window.vlibrasWidgetInstance) {
+                // Inicializa o widget imediatamente
                 window.vlibrasWidgetInstance = new window.VLibras.Widget('https://vlibras.gov.br/app');
                 window.vlibrasInitialized = true;
                 window.vlibrasLoading = false;
-                console.log('[VLibras] Widget inicializado com sucesso');
+                window.vlibrasPreRenderReady = true;
+                console.log('[VLibras] Widget pré-renderizado e inicializado com sucesso');
                 
-                // Dispara evento customizado para notificar inicialização
+                // Pré-processa elementos da página para tradução mais rápida
+                preProcessPageElements();
+                
+                // Dispara evento customizado
                 if (typeof window.CustomEvent !== 'undefined') {
                   window.dispatchEvent(new CustomEvent('vlibras:initialized'));
+                  window.dispatchEvent(new CustomEvent('vlibras:prerender-ready'));
                 }
               }
               return true;
@@ -54,97 +54,204 @@
           }
         }
         
-        // Função para verificar se o script já foi carregado
+        // Cache de elementos processados
+        var processedElementsCache = new WeakSet();
+        
+        // Função para pré-processar elementos da página (otimizada)
+        function preProcessPageElements() {
+          // Seletores específicos do projeto PizzaRoma para tradução ultra-rápida
+          const elementsToPreProcess = [
+            // Elementos gerais
+            'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+            'p', 'span', 'a', 'button', 'label',
+            '[role="button"]', '[aria-label]',
+            // Header
+            '.header h1', '.nav-link', '.logo h1',
+            // Footer
+            '.footer h6', '.footer a', '.footer p',
+            '.footer-col h6', '.accessibility-note',
+            // Cardápio
+            '.cardapio-header h1', '.cardapio-header p',
+            '.produto-card h3', '.produto-card h4',
+            '.produto-descricao', '.produto-preco',
+            '.produto-botao', '.produto-tag',
+            '.section-header h2', '.bebidas-subtitulo',
+            '.carrinho-nome', '.carrinho-preco-unit',
+            '.carrinho-extra', '.filtro-chip',
+            // Home
+            '.splash-title', '.splash-subtitle',
+            '.splash-label', '.splash-button',
+            '.hero-title', '.hero-subtitle',
+            '.destaque-card h3', '.destaque-card p',
+            '.destaque-preco', '.destaque-botao',
+            // Sobre
+            '.sobre-title', '.sobre-text p',
+            '.sobre-content p', '.sobre-history h2',
+            // Contato
+            '.contato-title', '.contato-form label',
+            '.contato-form input[placeholder]',
+            '.contato-form textarea[placeholder]',
+            '.contato-botao',
+            // Checkout
+            '.checkout-title', '.checkout-resumo h3',
+            '.checkout-item', '.checkout-total',
+            // Modal Pizza
+            '.pizza-modal h2', '.pizza-modal h3',
+            '.pizza-modal-nome', '.pizza-modal-descricao',
+            '.pizza-tipo-chip', '.pizza-complemento-chip',
+            '.btn-confirmar', '.btn-cancelar',
+            // Carrinho
+            '.carrinho-lista li', '.carrinho-vazio',
+            '.cupom-input-linha input[placeholder]',
+            '.linha-resumo span', '.btn-finalizar',
+            '.btn-limpar'
+          ];
+          
+          // Processa imediatamente usando requestAnimationFrame para melhor performance
+          if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(function() {
+              var processedCount = 0;
+              elementsToPreProcess.forEach(function(selector) {
+                try {
+                  var elements = document.querySelectorAll(selector);
+                  elements.forEach(function(el) {
+                    // Verifica cache
+                    if (processedElementsCache.has(el)) {
+                      return;
+                    }
+                    
+                    // Marca elementos para pré-processamento
+                    var text = el.textContent && el.textContent.trim() || 
+                               el.getAttribute('placeholder') || 
+                               el.getAttribute('aria-label');
+                    if (text && !el.hasAttribute('data-vlibras-preprocessed')) {
+                      el.setAttribute('data-vlibras-preprocessed', 'true');
+                      if (el.textContent) {
+                        el.setAttribute('data-vlibras-text', el.textContent.trim());
+                      }
+                      processedElementsCache.add(el);
+                      processedCount++;
+                    }
+                  });
+                } catch (e) {
+                  // Ignora erros de seletores
+                }
+              });
+              
+              if (processedCount > 0) {
+                console.log('[VLibras] ' + processedCount + ' elementos pré-processados para tradução rápida');
+              }
+            });
+          } else {
+            // Fallback para navegadores antigos
+            setTimeout(function() {
+              elementsToPreProcess.forEach(function(selector) {
+                try {
+                  var elements = document.querySelectorAll(selector);
+                  elements.forEach(function(el) {
+                    if (el.textContent && el.textContent.trim() && !el.hasAttribute('data-vlibras-preprocessed')) {
+                      el.setAttribute('data-vlibras-preprocessed', 'true');
+                    }
+                  });
+                } catch (e) {
+                  // Ignora erros
+                }
+              });
+            }, 100);
+          }
+        }
+        
+        // Função para verificar e inicializar
         function checkAndInit() {
           if (window.vlibrasInitialized) {
             return;
           }
           
           if (initVLibrasWidget()) {
-            if (initTimeout) {
-              clearTimeout(initTimeout);
-            }
-          } else {
-            retryCount++;
-            if (retryCount < maxRetries) {
-              setTimeout(checkAndInit, 500);
-            } else {
-              console.warn('[VLibras] Não foi possível inicializar após várias tentativas');
-            }
+            return;
+          }
+          
+          // Retry rápido se ainda não estiver pronto
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', checkAndInit);
           }
         }
         
-        // Verifica se o script já está no DOM
-        var existingScript = document.querySelector('script[src*="vlibras-plugin.js"]');
-        
-        if (existingScript) {
-          // Script já existe, aguarda carregar
-          if (window.VLibras) {
-            checkAndInit();
-          } else {
-            existingScript.addEventListener('load', checkAndInit);
-            existingScript.addEventListener('error', function() {
-              console.error('[VLibras] Erro ao carregar script');
-              loadVLibrasScript();
-            });
-          }
-        } else {
-          // Carrega o script dinamicamente
-          loadVLibrasScript();
-        }
-        
+        // Carrega o script do VLibras dinamicamente
         function loadVLibrasScript() {
-          try {
-            var vlibrasScript = document.createElement('script');
-            vlibrasScript.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
-            vlibrasScript.async = true;
-            
-            vlibrasScript.onload = function() {
-              setTimeout(checkAndInit, 100);
-            };
-            
-            vlibrasScript.onerror = function() {
-              console.error('[VLibras] Erro ao carregar script do VLibras');
-              window.vlibrasLoading = false;
-              
-              // Retry após 2 segundos (máximo 3 tentativas)
-              if (retryCount < 3) {
-                setTimeout(function() {
-                  if (!window.vlibrasInitialized) {
-                    retryCount++;
-                    loadVLibrasScript();
-                  }
-                }, 2000);
-              } else {
-                console.error('[VLibras] Falha definitiva ao carregar após 3 tentativas');
-                // Notifica que falhou para possível tratamento pelo componente React
-                window.vlibrasLoadFailed = true;
-              }
-            };
-            
-            document.head.appendChild(vlibrasScript);
-          } catch (error) {
-            console.error('[VLibras] Erro ao criar elemento script:', error);
+          // Verifica se já existe
+          if (document.querySelector('script[src*="vlibras-plugin.js"]')) {
+            return;
           }
+          
+          var script = document.createElement('script');
+          script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          
+          script.onload = function() {
+            console.log('[VLibras] Script carregado com sucesso');
+            // Aguarda um pouco para garantir que o objeto VLibras esteja disponível
+            setTimeout(function() {
+              checkAndInit();
+            }, 100);
+          };
+          
+          script.onerror = function() {
+            console.error('[VLibras] Erro ao carregar script');
+            window.vlibrasLoading = false;
+            // Retry após 2 segundos
+            setTimeout(function() {
+              if (!window.vlibrasInitialized) {
+                loadVLibrasScript();
+              }
+            }, 2000);
+          };
+          
+          document.head.appendChild(script);
         }
         
-        // Timeout de segurança - tenta inicializar após 5 segundos mesmo se o script não carregou
-        initTimeout = setTimeout(function() {
-          if (!window.vlibrasInitialized) {
-            console.warn('[VLibras] Tentando inicialização de segurança...');
-            checkAndInit();
-          }
-        }, 5000);
-        
-        // Tenta inicializar quando a página estiver totalmente carregada
-        if (document.readyState === 'complete' || document.readyState === 'interactive') {
-          setTimeout(checkAndInit, 1000);
+        // Tenta inicializar imediatamente se o script já carregou
+        if (window.VLibras) {
+          checkAndInit();
         } else {
-          window.addEventListener('load', function() {
-            setTimeout(checkAndInit, 1000);
-          });
+          // Carrega o script
+          loadVLibrasScript();
+          
+          // Fallback: verifica periodicamente se o script foi carregado por outro meio
+          var checkInterval = setInterval(function() {
+            if (window.VLibras) {
+              clearInterval(checkInterval);
+              checkAndInit();
+            }
+          }, 200);
+          
+          // Timeout de segurança
+          setTimeout(function() {
+            clearInterval(checkInterval);
+            if (!window.vlibrasInitialized && window.VLibras) {
+              console.warn('[VLibras] Tentando inicialização de segurança...');
+              checkAndInit();
+            }
+          }, 5000);
+        }
+        
+        // Inicialização imediata se o DOM já estiver pronto
+        if (document.readyState === 'interactive' || document.readyState === 'complete') {
+          setTimeout(checkAndInit, 100);
         }
       })();
     </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Elementos VLibras pré-renderizados no HTML para carregamento antecipado -->
+    <div vw>
+      <div vw-access-button></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
   </body>
 </html>

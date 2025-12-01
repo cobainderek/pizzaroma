@@ -17,13 +17,93 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Garantir que o VLibras apareça acima de tudo, incluindo header */
-div[vw],
-div[vw-access-button],
-div[vw-plugin-wrapper],
-.vw-plugin-top-wrapper,
-[vw-access-button] {
-  z-index: 99999 !important;
+/* VLibras - Garantir que apareça acima de tudo e conteúdo visível */
+div[vw] {
   position: fixed !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+  overflow: visible !important;
+}
+
+div[vw] * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+div[vw-access-button] {
+  position: fixed !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+  cursor: pointer !important;
+}
+
+div[vw-access-button] * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* O painel wrapper deve ser relativo ao div[vw] */
+div[vw-plugin-wrapper] {
+  position: absolute !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 99999 !important;
+  overflow: visible !important;
+  max-width: calc(100vw - 20px) !important;
+  max-height: calc(100vh - 20px) !important;
+}
+
+div[vw-plugin-wrapper] * {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+.vw-plugin-top-wrapper {
+  position: relative !important;
+  overflow: visible !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+.vw-plugin-top-wrapper * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Garantir que elementos internos do VLibras sejam visíveis */
+div[vw] iframe,
+div[vw] canvas,
+div[vw] video,
+div[vw] img,
+div[vw] svg {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+/* Elementos pré-processados para tradução rápida */
+/* Os elementos marcados com data-vlibras-preprocessed são processados pelo VLibras */
+
+/* Garantir que containers não cortem o VLibras */
+.App {
+  overflow-x: visible !important;
+  overflow-y: auto;
+}
+
+/* Quando o VLibras está aberto, garantir espaço suficiente */
+body:has(div[vw].enabled),
+html:has(div[vw].enabled),
+body:has(div[vw-plugin-wrapper]),
+html:has(div[vw-plugin-wrapper]) {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+body:has(div[vw].enabled) .App {
+  overflow: visible !important;
 }
 

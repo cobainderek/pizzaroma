@@ -1,0 +1,360 @@
+.contato-page {
+  min-height: calc(100vh - 200px);
+  background: linear-gradient(135deg, #fceef0 0%, #f5f5f5 100%);
+  padding: 3rem 2rem;
+}
+
+.contato-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.contato-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contato-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #ff3838;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.contato-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contato-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.contato-form-container {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.contato-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.9rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #ff3838;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(255, 56, 56, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contato-button {
+  background: linear-gradient(135deg, #ff3838 0%, #ff6b6b 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 56, 56, 0.3);
+  margin-top: 0.5rem;
+}
+
+.contato-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 56, 56, 0.4);
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff3838 100%);
+}
+
+.contato-button:active {
+  transform: translateY(0);
+}
+
+.button-emoji {
+  font-size: 1.3rem;
+  animation: wave 1s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+.contato-sucesso {
+  text-align: center;
+  padding: 2rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.contato-sucesso.animado .pizza-voando {
+  animation: flyAway 2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flyAway {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100px) rotate(180deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-200px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.pizza-voando {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.contato-sucesso h2 {
+  font-size: 2rem;
+  color: #ff3838;
+  margin-bottom: 1rem;
+  font-weight: 900;
+}
+
+.contato-sucesso p {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.contato-aviso {
+  font-size: 0.9rem;
+  color: #999;
+  font-style: italic;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 4px solid #ffd93d;
+}
+
+.contato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.info-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.info-card h3 {
+  font-size: 1.3rem;
+  color: #ff3838;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.info-card p {
+  color: #666;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.info-link {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background: linear-gradient(135deg, #ff3838 0%, #ff6b6b 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 56, 56, 0.3);
+}
+
+.info-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 56, 56, 0.4);
+}
+
+.contato-diversao {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.contato-diversao h3 {
+  font-size: 1.8rem;
+  color: #ff3838;
+  margin-bottom: 1.5rem;
+  font-weight: 900;
+}
+
+.diversao-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.diversao-btn {
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, #ffd93d 0%, #ffa502 100%);
+  color: #333;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 217, 61, 0.3);
+  font-size: 0.95rem;
+}
+
+.diversao-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(255, 217, 61, 0.4);
+}
+
+.diversao-btn:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+@media (max-width: 968px) {
+  .contato-content {
+    grid-template-columns: 1fr;
+  }
+
+  .contato-title {
+    font-size: 2.2rem;
+  }
+
+  .diversao-buttons {
+    flex-direction: column;
+  }
+
+  .diversao-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .contato-page {
+    padding: 2rem 1rem;
+  }
+
+  .contato-form-container,
+  .contato-diversao {
+    padding: 1.5rem;
+  }
+
+  .contato-title {
+    font-size: 1.8rem;
+  }
+}
+
